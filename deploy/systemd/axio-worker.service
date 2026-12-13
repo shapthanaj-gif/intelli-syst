@@ -1,0 +1,23 @@
+[Unit]
+Description=Axio Universal Deep Research workers
+After=network-online.target postgresql.service valkey.service ollama.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=axio-research
+Group=axio-research
+WorkingDirectory=/opt/axio-research
+EnvironmentFile=/etc/axio-research/axio.env
+ExecStart=/opt/axio-research/.venv/bin/celery -A app.worker:celery worker --loglevel=INFO --pool=prefork --concurrency=2 --prefetch-multiplier=1
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/axio-research /opt/axio-research/data
+TimeoutStopSec=1000
+
+[Install]
+WantedBy=multi-user.target

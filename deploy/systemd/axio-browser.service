@@ -1,0 +1,33 @@
+[Unit]
+Description=Axio network-isolated Chromium renderer (Unix socket only)
+After=axio-fetch-broker.service
+Requires=axio-fetch-broker.service
+
+[Service]
+Type=simple
+User=axio-browser
+Group=axio-research
+WorkingDirectory=/opt/axio-research
+Environment=AXIO_FETCH_SOCKET=/run/axio-fetch-broker/fetch.sock
+Environment=PLAYWRIGHT_BROWSERS_PATH=/var/lib/axio-browser/browsers
+Environment=HOME=/var/lib/axio-browser
+RuntimeDirectory=axio-browser
+RuntimeDirectoryMode=0750
+StateDirectory=axio-browser
+StateDirectoryMode=0750
+UMask=0007
+ExecStart=/opt/axio-research/.venv/bin/uvicorn app.browser_service:app --uds /run/axio-browser/render.sock --no-proxy-headers --limit-concurrency 8
+Restart=on-failure
+RestartSec=5
+PrivateNetwork=true
+IPAddressDeny=any
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+InaccessiblePaths=/etc/axio-research /var/lib/axio-research /opt/axio-research/data
+MemoryMax=2G
+TasksMax=256
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,26 @@
+[Unit]
+Description=Axio restricted browser resource broker (Unix socket only)
+After=network-online.target valkey.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=axio-research
+Group=axio-research
+WorkingDirectory=/opt/axio-research
+EnvironmentFile=/etc/axio-research/fetch-broker.env
+RuntimeDirectory=axio-fetch-broker
+RuntimeDirectoryMode=0750
+UMask=0007
+ExecStart=/opt/axio-research/.venv/bin/uvicorn app.browser_broker:app --uds /run/axio-fetch-broker/fetch.sock --no-proxy-headers --limit-concurrency 32
+# Uvicorn's UDS implementation may explicitly chmod its socket. Restrict
+# access with the parent directory and separate OS identities regardless.
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateDevices=true
+
+[Install]
+WantedBy=multi-user.target

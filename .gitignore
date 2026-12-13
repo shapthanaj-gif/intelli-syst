@@ -1,0 +1,93 @@
+
+# Python environments
+.venv/
+.nli_venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+.mypy_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Local data and models
+/data/
+/models/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# Databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Backup folders and files
+*backup*/
+*Backup*/
+*.bak
+*.backup
+
+# Experimental folders
+/grounding_fix/
+/observation_fix/
+/pdfium_fix/
+/reuse_fix/
+/semantic_review_v2/
+/validation_v*/
+
+# Logs and diagnostics
+*.log
+*.prof
+*_diagnostics.txt
+*_audit.txt
+*_source.txt
+*_results.txt
+*_results.json
+*_result.json
+*_progress.json
+*_progress.jsonl
+*_dataset.json
+*_benchmark.json
+*_benchmark.jsonl
+*_failure*.txt
+
+# Benchmark outputs
+benchmark_results/
+examples/live_*.json
+
+# Frontend dependencies
+node_modules/
+.next/
+dist/
+build/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.zip
+*.tar.gz
+# Additional legacy backup files
+*.py.*backup*
+*.atomic_new
+*.pre_reuse
+*.pdfium_backup

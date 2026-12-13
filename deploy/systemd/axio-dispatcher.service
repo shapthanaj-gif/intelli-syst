@@ -1,0 +1,17 @@
+[Unit]
+Description=Axio durable research queue dispatcher
+After=network-online.target postgresql.service valkey.service
+[Service]
+User=axio-research
+Group=axio-research
+WorkingDirectory=/opt/axio-research
+EnvironmentFile=/etc/axio-research/axio.env
+ExecStart=/opt/axio-research/.venv/bin/python -m app.dispatcher
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target

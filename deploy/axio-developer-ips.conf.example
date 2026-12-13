@@ -1,0 +1,2 @@
+# Empty by default. Operator adds approved public IPv4/IPv6/CIDR entries followed by '1;'.
+# Synchronize these entries with REGIONAL_ACCESS_POLICY in the server environment.

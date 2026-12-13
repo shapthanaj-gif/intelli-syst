@@ -1,0 +1,3 @@
+-r requirements.txt
+pytest>=8,<10
+locust>=2.30,<3
